@@ -1,0 +1,526 @@
+<!-- 13160 Foster — South Law lease position analysis
+     Analytics placeholder: paste your Plausible/Umami snippet on the line below.
+     <script defer data-domain="YOURDOMAIN" src="https://plausible.io/js/script.js"></script>
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13160 Foster — Lease Position | South Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#10161C;
+  --ink-2:#2B3843;
+  --paper:#E6E9EC;
+  --paper-2:#F2F4F5;
+  --rule:#B9C2C9;
+  --grey:#6E7A84;
+  --brass:#B07C1E;
+  --brass-soft:#E4C88A;
+  --alarm:#A81E12;
+  --ok:#2F5D50;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Inter Tight",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:2px solid var(--ink);padding-bottom:14px}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--grey);
+}
+h1{
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(34px,7vw,54px);
+  line-height:1.02;
+  letter-spacing:-.01em;
+  margin:8px 0 6px;
+}
+h1 em{font-style:italic;color:var(--ink-2)}
+.mast-sub{font-size:14px;color:var(--ink-2);max-width:52ch}
+
+/* ---------- position strip ---------- */
+.position{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--rule);
+  border:1px solid var(--rule);
+  margin:22px 0 30px;
+}
+.pos-cell{background:var(--paper-2);padding:13px 14px}
+.pos-lab{
+  font-family:"JetBrains Mono",monospace;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);
+  margin-bottom:5px;
+}
+.pos-val{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;letter-spacing:-.02em}
+
+/* ---------- section ---------- */
+section{margin:34px 0}
+h2{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:500;color:var(--ink);
+  border-bottom:1px solid var(--rule);
+  padding-bottom:7px;margin:0 0 16px;
+}
+.note{font-size:13px;color:var(--grey);line-height:1.55}
+
+/* ---------- rent roll bar ---------- */
+.bar{
+  display:flex;height:76px;border:1px solid var(--ink);
+  overflow:hidden;background:var(--paper-2);
+}
+.seg{
+  position:relative;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 11px;overflow:hidden;
+  transition:width .18s cubic-bezier(.4,0,.2,1);
+  min-width:0;
+}
+.seg + .seg{border-left:1px solid var(--ink)}
+.seg-you{background:var(--brass);color:#fff}
+.seg-other{background:var(--ink-2);color:#fff}
+.seg-vac{
+  background:repeating-linear-gradient(-45deg,var(--paper-2),var(--paper-2) 5px,var(--rule) 5px,var(--rule) 6px);
+  color:var(--ink);
+}
+.seg-name{
+  font-family:"JetBrains Mono",monospace;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85;
+}
+.seg-sf{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;white-space:nowrap}
+.bar-foot{
+  display:flex;justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;font-size:10px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--grey);
+  margin-top:6px;
+}
+
+/* ---------- controls ---------- */
+.controls{border:1px solid var(--rule);background:var(--paper-2);padding:18px 18px 6px}
+.ctl{margin-bottom:20px}
+.ctl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px}
+.ctl-lab{font-size:14px;font-weight:500}
+.ctl-val{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:700;color:var(--brass)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:3px;background:var(--rule);outline:none;margin:0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--paper-2);cursor:pointer;
+  box-shadow:0 0 0 1px var(--ink);
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--paper-2);cursor:pointer;
+  box-shadow:0 0 0 1px var(--ink);
+}
+input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.scale{
+  display:flex;justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--grey);margin-top:5px;
+}
+.seg-toggle{display:flex;border:1px solid var(--ink);width:100%}
+.seg-toggle button{
+  flex:1;padding:10px 6px;border:0;background:transparent;cursor:pointer;
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);
+}
+.seg-toggle button + button{border-left:1px solid var(--ink)}
+.seg-toggle button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg-toggle button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* ---------- covenant rail (signature) ---------- */
+.rail-block{border:1px solid var(--ink);background:var(--paper-2);padding:20px 18px 16px;margin-top:22px}
+.rail-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;gap:12px}
+.rail-num{font-family:"JetBrains Mono",monospace;font-size:46px;font-weight:700;line-height:.9;letter-spacing:-.03em}
+.rail-verdict{
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;text-align:right;max-width:20ch;line-height:1.4;
+}
+.rail{position:relative;height:26px;margin:0 0 6px}
+.rail-track{position:absolute;top:11px;left:0;right:0;height:4px;background:var(--rule)}
+.rail-fill{position:absolute;top:11px;left:0;height:4px;background:var(--ink);transition:width .18s ease}
+.rail-cov{position:absolute;top:2px;width:2px;height:22px;background:var(--alarm)}
+.rail-needle{
+  position:absolute;top:0;width:2px;height:26px;background:var(--ink);
+  transition:left .18s ease;
+}
+.rail-needle::after{
+  content:"";position:absolute;top:-5px;left:-5px;
+  border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:7px solid var(--ink);
+}
+.rail-scale{
+  display:flex;justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--grey);
+}
+.breach .rail-num{color:var(--alarm)}
+.breach .rail-fill{background:var(--alarm)}
+.breach .rail-needle{background:var(--alarm)}
+.breach .rail-needle::after{border-top-color:var(--alarm)}
+
+/* ---------- dual readout ---------- */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:22px}
+.panel{background:var(--paper-2);padding:16px 15px}
+.panel-head{
+  font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:#fff;background:var(--ink-2);
+  margin:-16px -15px 14px;padding:7px 15px;
+}
+.panel-you .panel-head{background:var(--brass)}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px dotted var(--rule)}
+.line:last-child{border-bottom:0}
+.line-lab{font-size:13px;color:var(--ink-2);line-height:1.3}
+.line-val{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;white-space:nowrap}
+.delta-dn{color:var(--alarm)}
+.delta-up{color:var(--ok)}
+
+/* ---------- assumptions ---------- */
+.assump{border:1px solid var(--rule);padding:16px 18px;background:transparent}
+.assump dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:13px}
+.assump dt{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--grey);letter-spacing:.04em}
+.assump dd{margin:0;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+.sign{border-top:2px solid var(--ink);margin-top:40px;padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sign-name{font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1.1}
+.sign-meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--grey);line-height:1.7}
+.print-btn{
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);border:0;padding:12px 20px;cursor:pointer;
+}
+.print-btn:hover{background:var(--brass)}
+.print-btn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.print-only{display:none}
+
+@media (max-width:620px){
+  .position{grid-template-columns:1fr 1fr}
+  .dual{grid-template-columns:1fr}
+  .rail-top{flex-direction:column;align-items:flex-start}
+  .rail-verdict{text-align:left;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+
+@media print{
+  body{background:#fff;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  .controls,.print-btn{display:none !important}
+  .print-only{display:block}
+  .rail-block,.dual,.position,.assump,.bar{break-inside:avoid}
+  section{margin:18px 0}
+  h1{font-size:30pt}
+  a{text-decoration:none;color:inherit}
+}
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">Lease position analysis &middot; Prepared for South Law LLP</div>
+    <h1>13160 Foster<br><em>your leverage, quantified</em></h1>
+    <p class="mast-sub">You occupy the majority of this building. Adjust the terms below to see what your renewal is worth &mdash; to you, and to the owner's lender.</p>
+  </header>
+
+  <div class="position">
+    <div class="pos-cell">
+      <div class="pos-lab">Your premises</div>
+      <div class="pos-val" id="posSf">39,345 RSF</div>
+    </div>
+    <div class="pos-cell">
+      <div class="pos-lab">Share of building</div>
+      <div class="pos-val" id="posShare">70.5%</div>
+    </div>
+    <div class="pos-cell">
+      <div class="pos-lab">Your annual rent</div>
+      <div class="pos-val" id="posRent">$865,580</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Rent roll &middot; Feb 2028 forward</h2>
+    <div class="bar" id="bar">
+      <div class="seg seg-you" id="segYou" style="width:70.5%">
+        <div class="seg-name">South Law</div>
+        <div class="seg-sf" id="segYouSf">39,345</div>
+      </div>
+      <div class="seg seg-other" id="segOther" style="width:29.5%">
+        <div class="seg-name">QTS</div>
+        <div class="seg-sf">16,434</div>
+      </div>
+      <div class="seg seg-vac" id="segVac" style="width:0%">
+        <div class="seg-name">Vacant</div>
+        <div class="seg-sf" id="segVacSf">0</div>
+      </div>
+    </div>
+    <div class="bar-foot">
+      <span>55,779 RSF total</span>
+      <span id="occLabel">100% occupied</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Model your renewal</h2>
+    <div class="controls">
+
+      <div class="ctl">
+        <div class="ctl-head">
+          <label class="ctl-lab" for="sRent">Renewal rent</label>
+          <span class="ctl-val" id="vRent">$22.00 / sf</span>
+        </div>
+        <input type="range" id="sRent" min="16" max="28" step="0.25" value="22">
+        <div class="scale"><span>$16.00</span><span>$28.00</span></div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-head">
+          <label class="ctl-lab" for="sSize">Renewal size</label>
+          <span class="ctl-val" id="vSize">34,000 usable</span>
+        </div>
+        <input type="range" id="sSize" min="10000" max="34000" step="500" value="34000">
+        <div class="scale"><span>10,000</span><span>34,000 (no change)</span></div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-head">
+          <label class="ctl-lab" for="sTerm">Renewal term</label>
+          <span class="ctl-val" id="vTerm">7 years</span>
+        </div>
+        <input type="range" id="sTerm" min="3" max="12" step="1" value="7">
+        <div class="scale"><span>3 yrs</span><span>12 yrs</span></div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-head"><span class="ctl-lab">Decision</span></div>
+        <div class="seg-toggle" role="group" aria-label="Renew or vacate">
+          <button type="button" id="bRenew" aria-pressed="true">Renew</button>
+          <button type="button" id="bVacate" aria-pressed="false">Vacate</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>What the lender sees</h2>
+    <div class="rail-block" id="railBlock">
+      <div class="rail-top">
+        <div>
+          <div class="pos-lab">Debt service coverage</div>
+          <div class="rail-num" id="dscrNum">1.26&times;</div>
+        </div>
+        <div class="rail-verdict" id="verdict">Above covenant &mdash; by a hair</div>
+      </div>
+      <div class="rail">
+        <div class="rail-track"></div>
+        <div class="rail-fill" id="railFill" style="width:63%"></div>
+        <div class="rail-cov" style="left:62.5%"></div>
+        <div class="rail-needle" id="railNeedle" style="left:63%"></div>
+      </div>
+      <div class="rail-scale"><span>0.00</span><span>1.25 covenant</span><span>2.00</span></div>
+    </div>
+
+    <div class="dual">
+      <div class="panel panel-you">
+        <div class="panel-head">Your side</div>
+        <div class="line"><span class="line-lab">Rent per year</span><span class="line-val" id="uAnnual">$865,580</span></div>
+        <div class="line"><span class="line-lab">Total rent over term</span><span class="line-val" id="uTotal">$6.06M</span></div>
+        <div class="line"><span class="line-lab">vs. rolling at $23.00</span><span class="line-val" id="uSave">&mdash;</span></div>
+        <div class="line"><span class="line-lab">Cost per employee seat*</span><span class="line-val" id="uSeat">$4,620</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">Owner's side</div>
+        <div class="line"><span class="line-lab">Building NOI</span><span class="line-val" id="oNoi">$613,569</span></div>
+        <div class="line"><span class="line-lab">Debt service (fixed)</span><span class="line-val">$487,865</span></div>
+        <div class="line"><span class="line-lab">Cash flow after debt</span><span class="line-val" id="oCf">$125,704</span></div>
+        <div class="line"><span class="line-lab">Implied value @ 8.0%</span><span class="line-val" id="oVal">$7.67M</span></div>
+        <div class="line"><span class="line-lab">Change in value</span><span class="line-val" id="oDelta">&mdash;</span></div>
+      </div>
+    </div>
+
+    <p class="note" id="replaceNote" style="margin-top:14px"></p>
+  </section>
+
+  <section>
+    <h2>Assumptions &mdash; stated openly</h2>
+    <div class="assump">
+      <dl>
+        <dt>Building</dt><dd>55,779 RSF. Two tenants: South Law and QTS.</dd>
+        <dt>Load factor</dt><dd>1.157 &mdash; usable figures grossed to rentable.</dd>
+        <dt>In-place rent</dt><dd>$22.00/sf across the building; South Law escalating $0.50 each February to roughly $23.00 at the February 2028 expiration.</dd>
+        <dt>Operating expenses</dt><dd>$11.00/sf on total building area.</dd>
+        <dt>Capitalization</dt><dd>8.0% &mdash; a market rate for suburban Kansas City office today.</dd>
+        <dt>Financing</dt><dd>Hypothetical underwriting, not the owner's actual loan: 75% LTV, 7.0% fixed, 25-year amortization, sized off in-place NOI. Annual debt service $487,865, held constant across every scenario.</dd>
+        <dt>Re-leasing</dt><dd>$35/sf tenant improvements, 6% commission, 12 months downtime on space given back.</dd>
+      </dl>
+      <p class="note" style="margin:12px 0 0">A 75% LTV loan at an 8.0% cap will always compute to roughly 1.26&times; coverage &mdash; that is arithmetic, not a finding about this building. What matters here is the slope: how quickly coverage erodes once your terms move. Every figure above is an estimate built from public record and market observation, not from the owner's books.</p>
+    </div>
+  </section>
+
+  <p class="note print-only" id="printStamp"></p>
+
+  <div class="sign">
+    <div>
+      <div class="sign-name">Travis Helgeson</div>
+      <div class="sign-meta">Colliers &middot; Kansas City<br>Office tenant representation</div>
+    </div>
+    <button class="print-btn" id="printBtn" type="button">Save as PDF</button>
+  </div>
+
+  <p class="note" style="margin-top:20px;font-size:11px">*Seat cost assumes 210 usable sf per employee. Illustrative only.</p>
+
+</div>
+
+<script>
+(function(){
+  var RSF=55779, USABLE=48202, LF=RSF/USABLE;
+  var SL_U=34000, QTS_U=14202;
+  var QTS_R=QTS_U*LF;
+  var OPEX=11.0, CAP=0.08, MKT=22.0, ROLL=23.00;
+  var DS=487865, COV=1.25;
+  var TI=35, COMM=0.06, DOWNTIME=12;
+
+  var $=function(id){return document.getElementById(id)};
+  var sRent=$('sRent'), sSize=$('sSize'), sTerm=$('sTerm');
+  var vacate=false;
+
+  function money(n){
+    var s=Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return (n<0?'-$':'$')+s;
+  }
+  function mil(n){return (n<0?'-$':'$')+(Math.abs(n)/1e6).toFixed(2)+'M'}
+  function num(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+
+  function render(){
+    var rent=parseFloat(sRent.value);
+    var sizeU=vacate?0:parseInt(sSize.value,10);
+    var term=parseInt(sTerm.value,10);
+    var sizeR=sizeU*LF;
+    var givenBackR=(SL_U-sizeU)*LF;
+
+    // ---- rent roll bar ----
+    $('segYou').style.width=(sizeR/RSF*100)+'%';
+    $('segOther').style.width=(QTS_R/RSF*100)+'%';
+    $('segVac').style.width=(givenBackR/RSF*100)+'%';
+    $('segYouSf').textContent=num(sizeR);
+    $('segVacSf').textContent=num(givenBackR);
+    $('occLabel').textContent=Math.round((sizeR+QTS_R)/RSF*100)+'% occupied';
+
+    // ---- control labels ----
+    $('vRent').textContent='$'+rent.toFixed(2)+' / sf';
+    $('vSize').textContent=vacate?'0 usable':num(sizeU)+' usable';
+    $('vTerm').textContent=term+' years';
+
+    // ---- position strip ----
+    $('posSf').textContent=num(sizeR)+' RSF';
+    $('posShare').textContent=(sizeR/RSF*100).toFixed(1)+'%';
+    $('posRent').textContent=money(sizeR*rent);
+
+    // ---- owner economics ----
+    var noi=(sizeR*rent)+(QTS_R*MKT)-(RSF*OPEX);
+    var val=noi/CAP;
+    var base=(SL_U*LF*MKT)+(QTS_R*MKT)-(RSF*OPEX);
+    var baseVal=base/CAP;
+    var dscr=noi/DS;
+    var cf=noi-DS;
+
+    $('oNoi').textContent=money(noi);
+    $('oCf').textContent=money(cf);
+    $('oVal').textContent=mil(val);
+    var dv=val-baseVal;
+    var dEl=$('oDelta');
+    dEl.textContent=(dv>=0?'+':'')+mil(dv).replace('-','');
+    dEl.className='line-val '+(dv<-1000?'delta-dn':(dv>1000?'delta-up':''));
+
+    // ---- coverage rail ----
+    var pct=Math.max(0,Math.min(1,dscr/2))*100;
+    $('railFill').style.width=pct+'%';
+    $('railNeedle').style.left=pct+'%';
+    $('dscrNum').textContent=(dscr<0?'—':dscr.toFixed(2)+'×');
+
+    var block=$('railBlock'), verdict=$('verdict');
+    if(dscr<COV){
+      block.classList.add('breach');
+      if(dscr<1){verdict.textContent='Below breakeven — the building no longer covers its debt'}
+      else{verdict.textContent='Below the 1.25× covenant — lender consent territory'}
+    }else{
+      block.classList.remove('breach');
+      verdict.textContent=(dscr<1.35)?'Above covenant — by a hair':'Comfortably above covenant';
+    }
+
+    // ---- tenant side ----
+    var annual=sizeR*rent;
+    var total=annual*term;
+    var rollTotal=SL_U*LF*ROLL*term;
+    $('uAnnual').textContent=money(annual);
+    $('uTotal').textContent=mil(total);
+    var save=rollTotal-total;
+    var sEl=$('uSave');
+    sEl.textContent=(save>=0?'save ':'add ')+mil(Math.abs(save));
+    sEl.className='line-val '+(save>0?'delta-up':(save<0?'delta-dn':''));
+    $('uSeat').textContent=sizeU>0?money(annual/(sizeU/210)):'—';
+
+    // ---- replacement narrative ----
+    var note=$('replaceNote');
+    if(vacate){
+      var cost=(SL_U*LF*TI)+(SL_U*LF*MKT*5*COMM)+(SL_U*LF*MKT*(DOWNTIME/12));
+      note.innerHTML='<strong>If you leave:</strong> the owner faces roughly '+money(cost)+
+        ' to replace you — '+money(SL_U*LF*TI)+' in improvements, '+money(SL_U*LF*MKT*5*COMM)+
+        ' in commissions, and '+money(SL_U*LF*MKT*(DOWNTIME/12))+' of lost rent over an assumed twelve-month lease-up. '+
+        'That is on top of coverage falling below breakeven the day you hand back keys.';
+    }else if(givenBackR>0){
+      var c2=(givenBackR*TI)+(givenBackR*MKT*5*COMM)+(givenBackR*MKT*(DOWNTIME/12));
+      note.innerHTML='<strong>On '+num(givenBackR)+' RSF given back:</strong> the owner loses the rent and pays roughly '+
+        money(c2)+' to backfill it. A modest downsize can cost the owner more than a meaningful rent reduction — '+
+        'which is worth knowing before you ask for either.';
+    }else{
+      note.innerHTML='South Law rent can fall to <strong>$21.91</strong> before coverage breaks the 1.25× covenant, and to <strong>$18.81</strong> before the building stops covering its debt entirely. That is the width of the negotiating room.';
+    }
+  }
+
+  [sRent,sSize,sTerm].forEach(function(el){el.addEventListener('input',render)});
+
+  $('bRenew').addEventListener('click',function(){
+    vacate=false;
+    $('bRenew').setAttribute('aria-pressed','true');
+    $('bVacate').setAttribute('aria-pressed','false');
+    sRent.disabled=false; sSize.disabled=false; sTerm.disabled=false;
+    render();
+  });
+  $('bVacate').addEventListener('click',function(){
+    vacate=true;
+    $('bVacate').setAttribute('aria-pressed','true');
+    $('bRenew').setAttribute('aria-pressed','false');
+    sRent.disabled=true; sSize.disabled=true; sTerm.disabled=true;
+    render();
+  });
+
+  $('printBtn').addEventListener('click',function(){
+    $('printStamp').textContent='Scenario prepared '+new Date().toLocaleDateString('en-US',
+      {year:'numeric',month:'long',day:'numeric'})+' — 13160 Foster, South Law LLP.';
+    window.print();
+  });
+
+  render();
+})();
+</script>
