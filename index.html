@@ -245,7 +245,7 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
   <div class="position">
     <div class="pos-cell">
       <div class="pos-lab">Your premises</div>
-      <div class="pos-val" id="posSf">39,345 RSF</div>
+      <div class="pos-val" id="posSf">34,000 RSF</div>
     </div>
     <div class="pos-cell">
       <div class="pos-lab">Share of building</div>
@@ -253,7 +253,7 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
     </div>
     <div class="pos-cell">
       <div class="pos-lab">Your annual rent</div>
-      <div class="pos-val" id="posRent">$865,580</div>
+      <div class="pos-val" id="posRent">$748,000</div>
     </div>
   </div>
 
@@ -262,11 +262,11 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
     <div class="bar" id="bar">
       <div class="seg seg-you" id="segYou" style="width:70.5%">
         <div class="seg-name">South Law</div>
-        <div class="seg-sf" id="segYouSf">39,345</div>
+        <div class="seg-sf" id="segYouSf">34,000</div>
       </div>
       <div class="seg seg-other" id="segOther" style="width:29.5%">
         <div class="seg-name">QTS</div>
-        <div class="seg-sf">16,434</div>
+        <div class="seg-sf">14,202</div>
       </div>
       <div class="seg seg-vac" id="segVac" style="width:0%">
         <div class="seg-name">Vacant</div>
@@ -274,7 +274,7 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
       </div>
     </div>
     <div class="bar-foot">
-      <span>55,779 RSF total</span>
+      <span>48,202 RSF &middot; 55,779 SF gross</span>
       <span id="occLabel">100% occupied</span>
     </div>
   </section>
@@ -295,10 +295,10 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
       <div class="ctl">
         <div class="ctl-head">
           <label class="ctl-lab" for="sSize">Renewal size</label>
-          <span class="ctl-val" id="vSize">34,000 usable</span>
+          <span class="ctl-val" id="vSize">34,000 RSF</span>
         </div>
         <input type="range" id="sSize" min="10000" max="34000" step="500" value="34000">
-        <div class="scale"><span>10,000</span><span>34,000 (no change)</span></div>
+        <div class="scale"><span>10,000</span><span>34,000 RSF (no change)</span></div>
       </div>
 
       <div class="ctl">
@@ -338,22 +338,23 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
         <div class="rail-needle" id="railNeedle" style="left:63%"></div>
       </div>
       <div class="rail-scale"><span>0.00</span><span>1.25 covenant</span><span>2.00</span></div>
+      <p class="note" style="margin:12px 0 0;font-size:12px">Coverage is measured against $421,594 of annual debt service &mdash; a standard underwriting case sized off the building's in-place income, held constant across every scenario. Not the owner's actual loan.</p>
     </div>
 
     <div class="dual">
       <div class="panel panel-you">
         <div class="panel-head">Your side</div>
-        <div class="line"><span class="line-lab">Rent per year</span><span class="line-val" id="uAnnual">$865,580</span></div>
-        <div class="line"><span class="line-lab">Total rent over term</span><span class="line-val" id="uTotal">$6.06M</span></div>
+        <div class="line"><span class="line-lab">Rent per year</span><span class="line-val" id="uAnnual">$748,000</span></div>
+        <div class="line"><span class="line-lab">Total rent over term</span><span class="line-val" id="uTotal">$5.24M</span></div>
         <div class="line"><span class="line-lab">vs. rolling at $23.00</span><span class="line-val" id="uSave">&mdash;</span></div>
-        <div class="line"><span class="line-lab">Cost per employee seat*</span><span class="line-val" id="uSeat">$4,620</span></div>
+        <div class="line"><span class="line-lab">Cost per employee seat*</span><span class="line-val" id="uSeat">$5,500</span></div>
       </div>
       <div class="panel">
         <div class="panel-head">Owner's side</div>
-        <div class="line"><span class="line-lab">Building NOI</span><span class="line-val" id="oNoi">$613,569</span></div>
-        <div class="line"><span class="line-lab">Debt service (fixed)</span><span class="line-val">$487,865</span></div>
-        <div class="line"><span class="line-lab">Cash flow after debt</span><span class="line-val" id="oCf">$125,704</span></div>
-        <div class="line"><span class="line-lab">Implied value @ 8.0%</span><span class="line-val" id="oVal">$7.67M</span></div>
+        <div class="line"><span class="line-lab">Building NOI</span><span class="line-val" id="oNoi">$530,222</span></div>
+        <div class="line"><span class="line-lab">Debt service (fixed)</span><span class="line-val">$421,594</span></div>
+        <div class="line"><span class="line-lab">Cash flow after debt</span><span class="line-val" id="oCf">$108,628</span></div>
+        <div class="line"><span class="line-lab">Implied value @ 8.0%</span><span class="line-val" id="oVal">$6.63M</span></div>
         <div class="line"><span class="line-lab">Change in value</span><span class="line-val" id="oDelta">&mdash;</span></div>
       </div>
     </div>
@@ -365,15 +366,13 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
     <h2>Assumptions &mdash; stated openly</h2>
     <div class="assump">
       <dl>
-        <dt>Building</dt><dd>55,779 RSF. Two tenants: South Law and QTS.</dd>
-        <dt>Load factor</dt><dd>1.157 &mdash; usable figures grossed to rentable.</dd>
-        <dt>In-place rent</dt><dd>$22.00/sf across the building; South Law escalating $0.50 each February to roughly $23.00 at the February 2028 expiration.</dd>
-        <dt>Operating expenses</dt><dd>$11.00/sf on total building area.</dd>
+        <dt>Building</dt><dd>48,202 rentable SF (55,779 SF gross), fully leased to two tenants: South Law and QTS.</dd>
+        <dt>Operating expenses</dt><dd>$11.00 per rentable SF.</dd>
+        <dt>Rent</dt><dd>$22.00/sf across both tenancies.</dd>
         <dt>Capitalization</dt><dd>8.0% &mdash; a market rate for suburban Kansas City office today.</dd>
-        <dt>Financing</dt><dd>Hypothetical underwriting, not the owner's actual loan: 75% LTV, 7.0% fixed, 25-year amortization, sized off in-place NOI. Annual debt service $487,865, held constant across every scenario.</dd>
         <dt>Re-leasing</dt><dd>$35/sf tenant improvements, 6% commission, 12 months downtime on space given back.</dd>
       </dl>
-      <p class="note" style="margin:12px 0 0">A 75% LTV loan at an 8.0% cap will always compute to roughly 1.26&times; coverage &mdash; that is arithmetic, not a finding about this building. What matters here is the slope: how quickly coverage erodes once your terms move. Every figure above is an estimate built from public record and market observation, not from the owner's books.</p>
+      <p class="note" style="margin:12px 0 0">The starting coverage ratio is largely a function of the underwriting convention, not a finding about this building. What matters is the slope &mdash; how quickly coverage erodes once your terms move. Every figure here is an estimate built from public record and market observation, not from the owner's books.</p>
     </div>
   </section>
 
@@ -387,17 +386,16 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
     <button class="print-btn" id="printBtn" type="button">Save as PDF</button>
   </div>
 
-  <p class="note" style="margin-top:20px;font-size:11px">*Seat cost assumes 210 usable sf per employee. Illustrative only.</p>
+  <p class="note" style="margin-top:20px;font-size:11px">*Seat cost assumes 250 rentable sf per employee. Illustrative only.</p>
 
 </div>
 
 <script>
 (function(){
-  var RSF=55779, USABLE=48202, LF=RSF/USABLE;
-  var SL_U=34000, QTS_U=14202;
-  var QTS_R=QTS_U*LF;
+  var RSF=48202;
+  var SL_R=34000, QTS_R=14202;
   var OPEX=11.0, CAP=0.08, MKT=22.0, ROLL=23.00;
-  var DS=487865, COV=1.25;
+  var DS=421594, COV=1.25;
   var TI=35, COMM=0.06, DOWNTIME=12;
 
   var $=function(id){return document.getElementById(id)};
@@ -413,10 +411,9 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
 
   function render(){
     var rent=parseFloat(sRent.value);
-    var sizeU=vacate?0:parseInt(sSize.value,10);
     var term=parseInt(sTerm.value,10);
-    var sizeR=sizeU*LF;
-    var givenBackR=(SL_U-sizeU)*LF;
+    var sizeR=vacate?0:parseInt(sSize.value,10);
+    var givenBackR=SL_R-sizeR;
 
     // ---- rent roll bar ----
     $('segYou').style.width=(sizeR/RSF*100)+'%';
@@ -424,11 +421,11 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
     $('segVac').style.width=(givenBackR/RSF*100)+'%';
     $('segYouSf').textContent=num(sizeR);
     $('segVacSf').textContent=num(givenBackR);
-    $('occLabel').textContent=Math.round((sizeR+QTS_R)/RSF*100)+'% occupied';
+    $('occLabel').textContent=Math.round((sizeR+QTS_R)/RSF*100)+'% leased';
 
     // ---- control labels ----
     $('vRent').textContent='$'+rent.toFixed(2)+' / sf';
-    $('vSize').textContent=vacate?'0 usable':num(sizeU)+' usable';
+    $('vSize').textContent=vacate?'0 RSF':num(sizeR)+' RSF';
     $('vTerm').textContent=term+' years';
 
     // ---- position strip ----
@@ -439,7 +436,7 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
     // ---- owner economics ----
     var noi=(sizeR*rent)+(QTS_R*MKT)-(RSF*OPEX);
     var val=noi/CAP;
-    var base=(SL_U*LF*MKT)+(QTS_R*MKT)-(RSF*OPEX);
+    var base=(SL_R*MKT)+(QTS_R*MKT)-(RSF*OPEX);
     var baseVal=base/CAP;
     var dscr=noi/DS;
     var cf=noi-DS;
@@ -471,22 +468,22 @@ input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4p
     // ---- tenant side ----
     var annual=sizeR*rent;
     var total=annual*term;
-    var rollTotal=SL_U*LF*ROLL*term;
+    var rollTotal=SL_R*ROLL*term;
     $('uAnnual').textContent=money(annual);
     $('uTotal').textContent=mil(total);
     var save=rollTotal-total;
     var sEl=$('uSave');
     sEl.textContent=(save>=0?'save ':'add ')+mil(Math.abs(save));
     sEl.className='line-val '+(save>0?'delta-up':(save<0?'delta-dn':''));
-    $('uSeat').textContent=sizeU>0?money(annual/(sizeU/210)):'—';
+    $('uSeat').textContent=sizeR>0?money(annual/(sizeR/250)):'\u2014';
 
     // ---- replacement narrative ----
     var note=$('replaceNote');
     if(vacate){
-      var cost=(SL_U*LF*TI)+(SL_U*LF*MKT*5*COMM)+(SL_U*LF*MKT*(DOWNTIME/12));
+      var cost=(SL_R*TI)+(SL_R*MKT*5*COMM)+(SL_R*MKT*(DOWNTIME/12));
       note.innerHTML='<strong>If you leave:</strong> the owner faces roughly '+money(cost)+
-        ' to replace you — '+money(SL_U*LF*TI)+' in improvements, '+money(SL_U*LF*MKT*5*COMM)+
-        ' in commissions, and '+money(SL_U*LF*MKT*(DOWNTIME/12))+' of lost rent over an assumed twelve-month lease-up. '+
+        ' to replace you — '+money(SL_R*TI)+' in improvements, '+money(SL_R*MKT*5*COMM)+
+        ' in commissions, and '+money(SL_R*MKT*(DOWNTIME/12))+' of lost rent over an assumed twelve-month lease-up. '+
         'That is on top of coverage falling below breakeven the day you hand back keys.';
     }else if(givenBackR>0){
       var c2=(givenBackR*TI)+(givenBackR*MKT*5*COMM)+(givenBackR*MKT*(DOWNTIME/12));
